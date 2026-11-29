@@ -1053,6 +1053,12 @@
       "algebra/fft.html": "/1775/algebra/fft.html"
     }
   },
+  "1776": {
+    "assets": "6d0172bb5383dace7f407afb4447bf2f17524c464e79b2e384381ab8bad08d0a",
+    "pages": {
+      "graph/stoer_wagner_mincut.html": "/1776/graph/stoer_wagner_mincut.html"
+    }
+  },
   "main": {
     "assets": "6d0172bb5383dace7f407afb4447bf2f17524c464e79b2e384381ab8bad08d0a",
     "pages": {
