@@ -7,19 +7,21 @@
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="The goal of this project is to translate the wonderful resource http://e-maxx.ru/algo which provides descriptions of many algorithms and data structures especially popular in field of competitive programming. Moreover we want to improve the collected knowledge by extending the articles and adding new articles to the collection." name="description"/>
 <link href="https://cp-algorithms.com/dynamic_programming/tree-dp.html" rel="canonical"/>
-<link href="/preview/assets/6d0172bb5383dace7f407afb4447bf2f17524c464e79b2e384381ab8bad08d0a/favicon.ico" rel="icon"/>
+<link href="/main/dynamic_programming/longest_increasing_subsequence.html" rel="prev"/>
+<link href="/main/dynamic_programming/divide-and-conquer-dp.html" rel="next"/>
+<link href="/preview/assets/6788f80fa844f5dfdde7fbe13705202496706a91ed5d50c9eb9da7ade7bda587/favicon.ico" rel="icon"/>
 <meta content="zensical-0.1.0" name="generator"/>
 <title>Dynamic Programming on Trees - Algorithms for Competitive Programming</title>
-<link href="/preview/assets/6d0172bb5383dace7f407afb4447bf2f17524c464e79b2e384381ab8bad08d0a/assets/stylesheets/modern/main.4ab2de0c.min.css" rel="stylesheet"/>
-<link href="/preview/assets/6d0172bb5383dace7f407afb4447bf2f17524c464e79b2e384381ab8bad08d0a/assets/stylesheets/modern/palette.b60ce83d.min.css" rel="stylesheet"/>
+<link href="/preview/assets/6788f80fa844f5dfdde7fbe13705202496706a91ed5d50c9eb9da7ade7bda587/assets/stylesheets/modern/main.4ab2de0c.min.css" rel="stylesheet"/>
+<link href="/preview/assets/6788f80fa844f5dfdde7fbe13705202496706a91ed5d50c9eb9da7ade7bda587/assets/stylesheets/modern/palette.b60ce83d.min.css" rel="stylesheet"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
 <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
-<link href="/preview/assets/6d0172bb5383dace7f407afb4447bf2f17524c464e79b2e384381ab8bad08d0a/stylesheets/extra.css" rel="stylesheet"/>
+<link href="/preview/assets/6788f80fa844f5dfdde7fbe13705202496706a91ed5d50c9eb9da7ade7bda587/stylesheets/extra.css" rel="stylesheet"/>
 <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
 <script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-7FLS2HCYHH"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-7FLS2HCYHH",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-7FLS2HCYHH",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
 <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
-<link href="/preview/assets/6d0172bb5383dace7f407afb4447bf2f17524c464e79b2e384381ab8bad08d0a/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<link href="/preview/assets/6788f80fa844f5dfdde7fbe13705202496706a91ed5d50c9eb9da7ade7bda587/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <meta content="noindex" name="robots"/><link href="/preview/selector.css" rel="stylesheet"/><script defer="" src="/preview/selector.js"></script></head>
 <body data-md-color-accent="indigo" data-md-color-primary="deep-purple" data-md-color-scheme="cpalgo" dir="ltr">
 <input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
@@ -45,8 +47,8 @@
     }
   </script>
 <nav aria-label="Header" class="md-header__inner md-grid">
-<a aria-label="Algorithms for Competitive Programming" class="md-header__button md-logo" data-md-component="logo" href="/main/index.html" title="Algorithms for Competitive Programming">
-<img alt="Algorithms for Competitive Programming" src="/preview/assets/6d0172bb5383dace7f407afb4447bf2f17524c464e79b2e384381ab8bad08d0a/favicon.ico"/>
+<a aria-label="Algorithms for Competitive Programming" class="md-header__button md-logo" data-md-component="logo" href="/1783/index.html" title="Algorithms for Competitive Programming">
+<img alt="Algorithms for Competitive Programming" src="/preview/assets/6788f80fa844f5dfdde7fbe13705202496706a91ed5d50c9eb9da7ade7bda587/favicon.ico"/>
 </a>
 <label class="md-header__button md-icon" for="__drawer">
 <svg class="lucide lucide-menu" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 5h16M4 12h16M4 19h16"></path></svg>
@@ -56,7 +58,7 @@
 <div class="md-header__ellipsis">
 <div class="md-header__topic">
 <span class="md-ellipsis">
-<a aria-label="Algorithms for Competitive Programming" data-md-component="logo" href="/main/index.html" title="Algorithms for Competitive Programming">
+<a aria-label="Algorithms for Competitive Programming" data-md-component="logo" href="/1783/index.html" title="Algorithms for Competitive Programming">
               Algorithms for Competitive Programming
             </a>
 </span>
@@ -125,8 +127,8 @@
 <div class="md-sidebar__inner">
 <nav aria-label="Navigation" class="md-nav md-nav--primary md-nav--integrated" data-md-level="0">
 <label class="md-nav__title" for="__drawer">
-<a aria-label="Algorithms for Competitive Programming" class="md-nav__button md-logo" data-md-component="logo" href="/main/index.html" title="Algorithms for Competitive Programming">
-<img alt="Algorithms for Competitive Programming" src="/preview/assets/6d0172bb5383dace7f407afb4447bf2f17524c464e79b2e384381ab8bad08d0a/favicon.ico"/>
+<a aria-label="Algorithms for Competitive Programming" class="md-nav__button md-logo" data-md-component="logo" href="/1783/index.html" title="Algorithms for Competitive Programming">
+<img alt="Algorithms for Competitive Programming" src="/preview/assets/6788f80fa844f5dfdde7fbe13705202496706a91ed5d50c9eb9da7ade7bda587/favicon.ico"/>
 </a>
     Algorithms for Competitive Programming
   </label>
@@ -163,7 +165,7 @@
             </label>
 <ul class="md-nav__list" data-md-scrollfix="">
 <li class="md-nav__item">
-<a class="md-nav__link" href="/main/index.html">
+<a class="md-nav__link" href="/1783/index.html">
 <span class="md-ellipsis">
     
   
@@ -924,8 +926,8 @@
 </ul>
 </nav>
 </li>
-<li class="md-nav__item md-nav__item--nested">
-<input class="md-nav__toggle md-toggle" id="__nav_4" type="checkbox"/>
+<li class="md-nav__item md-nav__item--active md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_4" type="checkbox"/>
 <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
 <span class="md-ellipsis">
     
@@ -936,7 +938,7 @@
   </span>
 <span class="md-nav__icon md-icon"></span>
 </label>
-<nav aria-expanded="false" aria-labelledby="__nav_4_label" class="md-nav" data-md-level="1">
+<nav aria-expanded="true" aria-labelledby="__nav_4_label" class="md-nav" data-md-level="1">
 <label class="md-nav__title" for="__nav_4">
 <span class="md-nav__icon md-icon"></span>
               
@@ -951,6 +953,17 @@
     
   
   Introduction to Dynamic Programming
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="/1783/dynamic_programming/digit-dp.html">
+<span class="md-ellipsis">
+    
+  
+  Digit Dynamic Programming
 
     
   </span>
@@ -978,9 +991,100 @@
   </span>
 </a>
 </li>
+<li class="md-nav__item md-nav__item--active">
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    
+  
+  Dynamic Programming on Trees
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="/1783/dynamic_programming/tree-dp.html">
+<span class="md-ellipsis">
+    
+  
+  Dynamic Programming on Trees
+
+    
+  </span>
+</a>
+<nav aria-label="On this page" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#subtree-dp">
+<span class="md-ellipsis">
+<span class="md-typeset">
+        Subtree DP
+      </span>
+</span>
+</a>
+<nav aria-label="Subtree DP" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#example-maximum-independent-set-on-a-tree">
+<span class="md-ellipsis">
+<span class="md-typeset">
+        Example: Maximum Independent Set on a Tree
+      </span>
+</span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#tree-knapsack-merging-subtrees">
+<span class="md-ellipsis">
+<span class="md-typeset">
+        Tree Knapsack / Merging Subtrees
+      </span>
+</span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#rerooting-technique-all-roots-tree-dp">
+<span class="md-ellipsis">
+<span class="md-typeset">
+        Rerooting Technique (All-Roots Tree DP)
+      </span>
+</span>
+</a>
+<nav aria-label="Rerooting Technique (All-Roots Tree DP)" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#example-sum-of-distances-from-every-vertex">
+<span class="md-ellipsis">
+<span class="md-typeset">
+        Example: Sum of Distances from Every Vertex
+      </span>
+</span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#practice-problems">
+<span class="md-ellipsis">
+<span class="md-typeset">
+        Practice Problems
+      </span>
+</span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
 <li class="md-nav__item md-nav__item--nested">
-<input class="md-nav__toggle md-toggle" id="__nav_4_4" type="checkbox"/>
-<label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+<input class="md-nav__toggle md-toggle" id="__nav_4_6" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
 <span class="md-ellipsis">
     
   
@@ -990,8 +1094,8 @@
   </span>
 <span class="md-nav__icon md-icon"></span>
 </label>
-<nav aria-expanded="false" aria-labelledby="__nav_4_4_label" class="md-nav" data-md-level="2">
-<label class="md-nav__title" for="__nav_4_4">
+<nav aria-expanded="false" aria-labelledby="__nav_4_6_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_4_6">
 <span class="md-nav__icon md-icon"></span>
               
   
@@ -1025,8 +1129,8 @@
 </nav>
 </li>
 <li class="md-nav__item md-nav__item--nested">
-<input class="md-nav__toggle md-toggle" id="__nav_4_5" type="checkbox"/>
-<label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+<input class="md-nav__toggle md-toggle" id="__nav_4_7" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="0">
 <span class="md-ellipsis">
     
   
@@ -1036,8 +1140,8 @@
   </span>
 <span class="md-nav__icon md-icon"></span>
 </label>
-<nav aria-expanded="false" aria-labelledby="__nav_4_5_label" class="md-nav" data-md-level="2">
-<label class="md-nav__title" for="__nav_4_5">
+<nav aria-expanded="false" aria-labelledby="__nav_4_7_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_4_7">
 <span class="md-nav__icon md-icon"></span>
               
   
@@ -3268,9 +3372,9 @@ Last update: December 9, 2026 Created: December 9, 2026 
 <h1 id="dynamic-programming-on-trees">Dynamic Programming on Trees<a class="headerlink" href="#dynamic-programming-on-trees" title="Permanent link">¶</a></h1>
 <p>Prerequisite knowledge: <a href="/main/dynamic_programming/intro-to-dp.html">Introduction to Dynamic Programming</a>, <a href="/main/graph/depth-first-search.html">Depth First Search</a></p>
 <p>A <strong>tree</strong> is a connected undirected graph with <span class="arithmatex">$n$</span> vertices and <span class="arithmatex">$n - 1$</span> edges, meaning it contains no cycles. When we choose any vertex as the <strong>root</strong>, every non-root vertex has a unique parent and zero or more children, turning the tree into a directed acyclic hierarchy.</p>
-<p>This hierarchical structure makes trees natural for dynamic programming: the solution for the subtree rooted at vertex <span class="arithmatex">$u$</span> depends only on the solutions for the subtrees of <span class="arithmatex">$u$</span>'s children. We can compute all DP states in a single post-order <a href="/main/graph/depth-first-search.html">DFS</a>, typically in <span class="arithmatex">$O(n)$</span> time.</p>
+<p>This hierarchical structure makes trees natural for dynamic programming: the solution for the subtree rooted at vertex <span class="arithmatex">$u$</span> depends only on the solutions for the subtrees of <span class="arithmatex">$u$</span>'s children. For constant-time transitions, an iterative traversal that processes children before parents computes all states in <span class="arithmatex">$O(n)$</span> time.</p>
 <h2 id="subtree-dp">Subtree DP<a class="headerlink" href="#subtree-dp" title="Permanent link">¶</a></h2>
-<p>In the most common pattern, we fix an arbitrary root (e.g. vertex <span class="arithmatex">$0$</span>) and define <span class="arithmatex">$\text{dp}[u][\dots]$</span> as the optimal value (or count) for the subtree rooted at <span class="arithmatex">$u$</span>. During DFS, after processing every child <span class="arithmatex">$v$</span> of <span class="arithmatex">$u$</span>, we combine <span class="arithmatex">$\text{dp}[v]$</span> into <span class="arithmatex">$\text{dp}[u]$</span>.</p>
+<p>In the most common pattern, we fix an arbitrary root (e.g. vertex <span class="arithmatex">$0$</span>) and define <span class="arithmatex">$\text{dp}[u][\dots]$</span> as the optimal value (or count) for the subtree rooted at <span class="arithmatex">$u$</span>. We build a parent array and a root-first traversal order iteratively, then process the order in reverse so each child's state is ready before its parent.</p>
 <h3 id="example-maximum-independent-set-on-a-tree">Example: Maximum Independent Set on a Tree<a class="headerlink" href="#example-maximum-independent-set-on-a-tree" title="Permanent link">¶</a></h3>
 <p><strong>Problem:</strong> Given a tree with <span class="arithmatex">$n$</span> vertices, choose the largest possible subset of vertices such that no two chosen vertices share an edge.</p>
 <p>For each vertex <span class="arithmatex">$u$</span>, we define two states over its subtree:</p>
@@ -3288,38 +3392,50 @@ Last update: December 9, 2026 Created: December 9, 2026 
 <p><em>(To solve the weighted version where vertex <span class="arithmatex">$u$</span> has weight <span class="arithmatex">$w_u$</span>, replace <span class="arithmatex">$1$</span> with <span class="arithmatex">$w_u$</span>. To count the number of valid colorings instead, as in <a href="https://atcoder.jp/contests/dp/tasks/dp_p">AtCoder DP Contest - P: Independent Set</a>, replace <span class="arithmatex">$\max$</span> with addition and summation over children with multiplication.)</em></p>
 <div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">max_independent_set</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">vector</span><span class="o">&lt;</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;&gt;&amp;</span><span class="w"> </span><span class="n">adj</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">vector</span><span class="o">&lt;</span><span class="n">array</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">dp</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">});</span>
+<span class="w">    </span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">parent</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">-1</span><span class="p">),</span><span class="w"> </span><span class="n">order</span><span class="p">;</span>
+<span class="w">    </span><span class="n">order</span><span class="p">.</span><span class="n">reserve</span><span class="p">(</span><span class="n">n</span><span class="p">);</span>
+<span class="w">    </span><span class="n">order</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
 
-<span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">dfs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="o">&amp;</span><span class="p">](</span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">self</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">u</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">order</span><span class="p">.</span><span class="n">size</span><span class="p">();</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">order</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">adj</span><span class="p">[</span><span class="n">u</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">parent</span><span class="p">[</span><span class="n">u</span><span class="p">])</span>
+<span class="w">                </span><span class="k">continue</span><span class="p">;</span>
+<span class="w">            </span><span class="n">parent</span><span class="p">[</span><span class="n">v</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">u</span><span class="p">;</span>
+<span class="w">            </span><span class="n">order</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">v</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">--</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">order</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
 <span class="w">        </span><span class="n">dp</span><span class="p">[</span><span class="n">u</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="w">        </span><span class="n">dp</span><span class="p">[</span><span class="n">u</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">adj</span><span class="p">[</span><span class="n">u</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">p</span><span class="p">)</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">parent</span><span class="p">[</span><span class="n">v</span><span class="p">]</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">u</span><span class="p">)</span>
 <span class="w">                </span><span class="k">continue</span><span class="p">;</span>
-<span class="w">            </span><span class="n">self</span><span class="p">(</span><span class="n">self</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">u</span><span class="p">);</span>
 <span class="w">            </span><span class="n">dp</span><span class="p">[</span><span class="n">u</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">max</span><span class="p">(</span><span class="n">dp</span><span class="p">[</span><span class="n">v</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">dp</span><span class="p">[</span><span class="n">v</span><span class="p">][</span><span class="mi">1</span><span class="p">]);</span>
 <span class="w">            </span><span class="n">dp</span><span class="p">[</span><span class="n">u</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">dp</span><span class="p">[</span><span class="n">v</span><span class="p">][</span><span class="mi">0</span><span class="p">];</span>
 <span class="w">        </span><span class="p">}</span>
-<span class="w">    </span><span class="p">};</span>
+<span class="w">    </span><span class="p">}</span>
 
-<span class="w">    </span><span class="n">dfs</span><span class="p">(</span><span class="n">dfs</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">-1</span><span class="p">);</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">max</span><span class="p">(</span><span class="n">dp</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">dp</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]);</span>
 <span class="p">}</span>
 </code></pre></div>
 <p><strong>Complexity:</strong> <span class="arithmatex">$O(n)$</span> time and <span class="arithmatex">$O(n)$</span> memory, since each vertex and edge is visited once.</p>
 <h3 id="tree-knapsack-merging-subtrees">Tree Knapsack / Merging Subtrees<a class="headerlink" href="#tree-knapsack-merging-subtrees" title="Permanent link">¶</a></h3>
 <p>In some problems, the state at vertex <span class="arithmatex">$u$</span> depends on a parameter bounded by the subtree size (for example, choosing <span class="arithmatex">$k$</span> vertices in the subtree, or tracking distances up to <span class="arithmatex">$k$</span> from <span class="arithmatex">$u$</span>). Merging two child DP arrays of sizes <span class="arithmatex">$s_u$</span> and <span class="arithmatex">$s_v$</span> takes <span class="arithmatex">$O(s_u \cdot s_v)$</span> time.</p>
-<p>Even though a naive bound looks like <span class="arithmatex">$O(n^3)$</span>, bounding the loop indices to the current subtree sizes makes the total work across the entire tree <span class="arithmatex">$O(n^2)$</span>: each pair of vertices <span class="arithmatex">$(x, y)$</span> contributes <span class="arithmatex">$O(1)$</span> work at most once, at their <a href="/main/graph/lca.html">lowest common ancestor</a>. When merging maps or sets instead of fixed-size arrays, merging the smaller container into the larger one (<em>small-to-large</em>) yields <span class="arithmatex">$O(n \log n)$</span> or <span class="arithmatex">$O(n \log^2 n)$</span> complexity (see <a href="/1783/data_structures/disjoint_set_union.html#union-by-size-rank">Disjoint Set Union — Small-to-Large</a>).</p>
+<p>Even though a naive bound looks like <span class="arithmatex">$O(n^3)$</span>, bounding the loop indices to the current subtree sizes makes the total work across the entire tree <span class="arithmatex">$O(n^2)$</span>: each pair of vertices <span class="arithmatex">$(x, y)$</span> contributes <span class="arithmatex">$O(1)$</span> work at most once, at their <a href="/main/graph/lca.html">lowest common ancestor</a>. When merging maps or sets instead of fixed-size arrays, merging the smaller container into the larger one (<em>small-to-large</em>) yields <span class="arithmatex">$O(n \log n)$</span> or <span class="arithmatex">$O(n \log^2 n)$</span> complexity. A related idea appears in <a href="/1783/data_structures/disjoint_set_union.html#union-by-size-rank">union by size for disjoint set union</a>.</p>
 <h2 id="rerooting-technique-all-roots-tree-dp">Rerooting Technique (All-Roots Tree DP)<a class="headerlink" href="#rerooting-technique-all-roots-tree-dp" title="Permanent link">¶</a></h2>
-<p>Sometimes we need to compute an answer assuming <strong>every</strong> vertex <span class="arithmatex">$u \in \{0, \dots, n-1\}$</span> is the root of the tree. Running a separate <span class="arithmatex">$O(n)$</span> DFS from each vertex would take <span class="arithmatex">$O(n^2)$</span> time. The <strong>rerooting technique</strong> computes the answer for all <span class="arithmatex">$n$</span> roots in <span class="arithmatex">$O(n)$</span> total time using two DFS passes:</p>
+<p>Sometimes we need to compute an answer assuming <strong>every</strong> vertex <span class="arithmatex">$u \in \{0, \dots, n-1\}$</span> is the root of the tree. Running a separate <span class="arithmatex">$O(n)$</span> DFS from each vertex would take <span class="arithmatex">$O(n^2)$</span> time. When each edge's transition and state combination take <span class="arithmatex">$O(1)$</span> time, rerooting computes all answers in <span class="arithmatex">$O(n)$</span> time: an iterative root-first traversal records parents and order, then a bottom-up pass computes subtree states and a top-down pass propagates the answers.</p>
 <ol>
-<li><strong>First DFS (bottom-up):</strong> Root the tree at <span class="arithmatex">$0$</span> and compute the subtree DP values <code>down[u]</code> for every vertex <span class="arithmatex">$u$</span>.</li>
-<li><strong>Second DFS (top-down):</strong> Maintain the answer when the tree is rooted at <span class="arithmatex">$u$</span>, and transition from parent <span class="arithmatex">$u$</span> to child <span class="arithmatex">$v$</span> by removing <span class="arithmatex">$v$</span>'s subtree contribution from <span class="arithmatex">$u$</span> and adding <span class="arithmatex">$u$</span>'s remaining contribution (everything outside <span class="arithmatex">$v$</span>'s subtree) into <span class="arithmatex">$v$</span>.</li>
+<li><strong>Bottom-up pass:</strong> Root the tree at <span class="arithmatex">$0$</span> and compute the subtree DP values <code>down[u]</code> for every vertex <span class="arithmatex">$u$</span>.</li>
+<li><strong>Top-down pass:</strong> Maintain the answer when the tree is rooted at <span class="arithmatex">$u$</span>, and transition from parent <span class="arithmatex">$u$</span> to child <span class="arithmatex">$v$</span> by removing <span class="arithmatex">$v$</span>'s subtree contribution from <span class="arithmatex">$u$</span> and adding <span class="arithmatex">$u$</span>'s remaining contribution (everything outside <span class="arithmatex">$v$</span>'s subtree) into <span class="arithmatex">$v$</span>.</li>
 </ol>
 <h3 id="example-sum-of-distances-from-every-vertex">Example: Sum of Distances from Every Vertex<a class="headerlink" href="#example-sum-of-distances-from-every-vertex" title="Permanent link">¶</a></h3>
 <p><strong>Problem:</strong> Given a tree of <span class="arithmatex">$n$</span> vertices, for every vertex <span class="arithmatex">$u$</span>, compute <span class="arithmatex">$\sum_{x=0}^{n-1} \operatorname{dist}(u, x)$</span>.</p>
-<p>In the first DFS rooted at <span class="arithmatex">$0$</span>, compute for each <span class="arithmatex">$u$</span>:
+<p>In the bottom-up pass rooted at <span class="arithmatex">$0$</span>, compute for each <span class="arithmatex">$u$</span>:
 - <span class="arithmatex">$\text{sz}[u]$</span>: number of vertices in the subtree of <span class="arithmatex">$u$</span>.
-- <span class="arithmatex">$\text{ans}[0]$</span> (initially stored in <code>down[u]</code>): sum of distances from <span class="arithmatex">$u$</span> to all vertices in its subtree:</p>
+- <span class="arithmatex">$\text{down}[u]$</span>: sum of distances from <span class="arithmatex">$u$</span> to all vertices in its subtree:</p>
 <div class="arithmatex">$$\text{down}[u] = \sum_{v \in \text{children}(u)} (\text{down}[v] + \text{sz}[v]).$$</div>
 <p>Now suppose we already know the full answer <span class="arithmatex">$\text{ans}[u]$</span> when the tree is rooted at <span class="arithmatex">$u$</span>, and we move the root along an edge <span class="arithmatex">$(u, v)$</span> to child <span class="arithmatex">$v$</span>:
 - Every vertex inside <span class="arithmatex">$v$</span>'s subtree (<span class="arithmatex">$\text{sz}[v]$</span> vertices) gets <span class="arithmatex">$1$</span> step <strong>closer</strong> to the root.
@@ -3327,31 +3443,43 @@ Last update: December 9, 2026 Created: December 9, 2026 
 <p>Therefore:</p>
 <div class="arithmatex">$$\text{ans}[v] = \text{ans}[u] - \text{sz}[v] + (n - \text{sz}[v]) = \text{ans}[u] + n - 2 \cdot \text{sz}[v].$$</div>
 <div class="highlight"><pre><span></span><code><span class="n">vector</span><span class="o">&lt;</span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="o">&gt;</span><span class="w"> </span><span class="n">sum_of_distances</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">vector</span><span class="o">&lt;</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;&gt;&amp;</span><span class="w"> </span><span class="n">adj</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">sz</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="w">    </span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">parent</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">-1</span><span class="p">),</span><span class="w"> </span><span class="n">order</span><span class="p">;</span>
+<span class="w">    </span><span class="n">order</span><span class="p">.</span><span class="n">reserve</span><span class="p">(</span><span class="n">n</span><span class="p">);</span>
+<span class="w">    </span><span class="n">order</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">order</span><span class="p">.</span><span class="n">size</span><span class="p">();</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">order</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">adj</span><span class="p">[</span><span class="n">u</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">parent</span><span class="p">[</span><span class="n">u</span><span class="p">])</span>
+<span class="w">                </span><span class="k">continue</span><span class="p">;</span>
+<span class="w">            </span><span class="n">parent</span><span class="p">[</span><span class="n">v</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">u</span><span class="p">;</span>
+<span class="w">            </span><span class="n">order</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">v</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">sz</span><span class="p">(</span><span class="n">n</span><span class="p">);</span>
+<span class="w">    </span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="o">&gt;</span><span class="w"> </span><span class="n">down</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
 <span class="w">    </span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="o">&gt;</span><span class="w"> </span><span class="n">ans</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
 
-<span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">dfs1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="o">&amp;</span><span class="p">](</span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">self</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">u</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">--</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">order</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
 <span class="w">        </span><span class="n">sz</span><span class="p">[</span><span class="n">u</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">adj</span><span class="p">[</span><span class="n">u</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">p</span><span class="p">)</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">parent</span><span class="p">[</span><span class="n">v</span><span class="p">]</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">u</span><span class="p">)</span>
 <span class="w">                </span><span class="k">continue</span><span class="p">;</span>
-<span class="w">            </span><span class="n">self</span><span class="p">(</span><span class="n">self</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">u</span><span class="p">);</span>
 <span class="w">            </span><span class="n">sz</span><span class="p">[</span><span class="n">u</span><span class="p">]</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">sz</span><span class="p">[</span><span class="n">v</span><span class="p">];</span>
-<span class="w">            </span><span class="n">ans</span><span class="p">[</span><span class="n">u</span><span class="p">]</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">ans</span><span class="p">[</span><span class="n">v</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">sz</span><span class="p">[</span><span class="n">v</span><span class="p">];</span>
+<span class="w">            </span><span class="n">down</span><span class="p">[</span><span class="n">u</span><span class="p">]</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">down</span><span class="p">[</span><span class="n">v</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">sz</span><span class="p">[</span><span class="n">v</span><span class="p">];</span>
 <span class="w">        </span><span class="p">}</span>
-<span class="w">    </span><span class="p">};</span>
+<span class="w">    </span><span class="p">}</span>
 
-<span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">dfs2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="o">&amp;</span><span class="p">](</span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">self</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">u</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">ans</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">down</span><span class="p">[</span><span class="mi">0</span><span class="p">];</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">order</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">adj</span><span class="p">[</span><span class="n">u</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">p</span><span class="p">)</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">parent</span><span class="p">[</span><span class="n">v</span><span class="p">]</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">u</span><span class="p">)</span>
 <span class="w">                </span><span class="k">continue</span><span class="p">;</span>
 <span class="w">            </span><span class="n">ans</span><span class="p">[</span><span class="n">v</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ans</span><span class="p">[</span><span class="n">u</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">2L</span><span class="n">L</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">sz</span><span class="p">[</span><span class="n">v</span><span class="p">];</span>
-<span class="w">            </span><span class="n">self</span><span class="p">(</span><span class="n">self</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">u</span><span class="p">);</span>
 <span class="w">        </span><span class="p">}</span>
-<span class="w">    </span><span class="p">};</span>
-
-<span class="w">    </span><span class="n">dfs1</span><span class="p">(</span><span class="n">dfs1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">-1</span><span class="p">);</span>
-<span class="w">    </span><span class="n">dfs2</span><span class="p">(</span><span class="n">dfs2</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">-1</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">ans</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -3411,11 +3539,11 @@ Last update: December 9, 2026 Created: December 9, 2026 
 <div aria-atomic="true" class="md-dialog" data-md-component="dialog" role="status">
 <div class="md-dialog__inner md-typeset"></div>
 </div>
-<script id="__config" type="application/json">{"annotate": null, "base": "/1783/", "features": ["toc.integrate", "search.suggest", "content.code.copy"], "redirect": null, "search": "/preview/assets/6d0172bb5383dace7f407afb4447bf2f17524c464e79b2e384381ab8bad08d0a/assets/javascripts/workers/search.719e0d91.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "clipboard.error": "Could not copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
-<script src="/preview/assets/6d0172bb5383dace7f407afb4447bf2f17524c464e79b2e384381ab8bad08d0a/assets/javascripts/bundle.d31f0ffa.min.js"></script>
-<script src="/preview/assets/6d0172bb5383dace7f407afb4447bf2f17524c464e79b2e384381ab8bad08d0a/javascript/config.js"></script>
-<script src="/preview/assets/6d0172bb5383dace7f407afb4447bf2f17524c464e79b2e384381ab8bad08d0a/javascript/sidebar-toggle.js"></script>
-<script src="/preview/assets/6d0172bb5383dace7f407afb4447bf2f17524c464e79b2e384381ab8bad08d0a/javascript/donation-banner.js"></script>
+<script id="__config" type="application/json">{"annotate": null, "base": "/1783/", "features": ["toc.integrate", "search.suggest", "content.code.copy"], "redirect": null, "search": "/preview/assets/6788f80fa844f5dfdde7fbe13705202496706a91ed5d50c9eb9da7ade7bda587/assets/javascripts/workers/search.719e0d91.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "clipboard.error": "Could not copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+<script src="/preview/assets/6788f80fa844f5dfdde7fbe13705202496706a91ed5d50c9eb9da7ade7bda587/assets/javascripts/bundle.d31f0ffa.min.js"></script>
+<script src="/preview/assets/6788f80fa844f5dfdde7fbe13705202496706a91ed5d50c9eb9da7ade7bda587/javascript/config.js"></script>
+<script src="/preview/assets/6788f80fa844f5dfdde7fbe13705202496706a91ed5d50c9eb9da7ade7bda587/javascript/sidebar-toggle.js"></script>
+<script src="/preview/assets/6788f80fa844f5dfdde7fbe13705202496706a91ed5d50c9eb9da7ade7bda587/javascript/donation-banner.js"></script>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
 <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
 </body>

@@ -1060,12 +1060,13 @@
     }
   },
   "1783": {
-    "assets": "6d0172bb5383dace7f407afb4447bf2f17524c464e79b2e384381ab8bad08d0a",
+    "assets": "6788f80fa844f5dfdde7fbe13705202496706a91ed5d50c9eb9da7ade7bda587",
     "pages": {
       "data_structures/disjoint_set_union.html": "/1783/data_structures/disjoint_set_union.html",
       "data_structures/treap.html": "/1783/data_structures/treap.html",
       "dynamic_programming/digit-dp.html": "/1783/dynamic_programming/digit-dp.html",
-      "dynamic_programming/tree-dp.html": "/1783/dynamic_programming/tree-dp.html"
+      "dynamic_programming/tree-dp.html": "/1783/dynamic_programming/tree-dp.html",
+      "index.html": "/1783/index.html"
     }
   },
   "main": {
