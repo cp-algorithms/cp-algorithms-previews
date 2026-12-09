@@ -1059,6 +1059,15 @@
       "graph/stoer_wagner_mincut.html": "/1776/graph/stoer_wagner_mincut.html"
     }
   },
+  "1783": {
+    "assets": "6d0172bb5383dace7f407afb4447bf2f17524c464e79b2e384381ab8bad08d0a",
+    "pages": {
+      "data_structures/disjoint_set_union.html": "/1783/data_structures/disjoint_set_union.html",
+      "data_structures/treap.html": "/1783/data_structures/treap.html",
+      "dynamic_programming/digit-dp.html": "/1783/dynamic_programming/digit-dp.html",
+      "dynamic_programming/tree-dp.html": "/1783/dynamic_programming/tree-dp.html"
+    }
+  },
   "main": {
     "assets": "6d0172bb5383dace7f407afb4447bf2f17524c464e79b2e384381ab8bad08d0a",
     "pages": {
