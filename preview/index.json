@@ -1264,6 +1264,12 @@
       "index.html": "/1785/index.html"
     }
   },
+  "1786": {
+    "assets": "678b561e83b26747b4e98348371dd1793754bed8d864b4aa722ad09ee5814830",
+    "pages": {
+      "data_structures/disjoint_set_union.html": "/1786/data_structures/disjoint_set_union.html"
+    }
+  },
   "main": {
     "assets": "678b561e83b26747b4e98348371dd1793754bed8d864b4aa722ad09ee5814830",
     "pages": {
