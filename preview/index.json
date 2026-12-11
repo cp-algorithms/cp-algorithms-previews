@@ -1250,6 +1250,13 @@
       "index.html": "/1783/index.html"
     }
   },
+  "1784": {
+    "assets": "a23c402b7ae0a5b7e40099f6cedd9c03742379d8afff7f5ebeb7529d9b16eceb",
+    "pages": {
+      "dynamic_programming/digit-dp.html": "/1784/dynamic_programming/digit-dp.html",
+      "index.html": "/1784/index.html"
+    }
+  },
   "main": {
     "assets": "678b561e83b26747b4e98348371dd1793754bed8d864b4aa722ad09ee5814830",
     "pages": {
