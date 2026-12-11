@@ -1251,7 +1251,7 @@
     }
   },
   "main": {
-    "assets": "6d0172bb5383dace7f407afb4447bf2f17524c464e79b2e384381ab8bad08d0a",
+    "assets": "678b561e83b26747b4e98348371dd1793754bed8d864b4aa722ad09ee5814830",
     "pages": {
       "algebra/all-submasks.html": "/main/algebra/all-submasks.html",
       "algebra/balanced-ternary.html": "/main/algebra/balanced-ternary.html",
