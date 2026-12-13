@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; frame-src 'self'; img-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"/>
+
+<link href="/preview/assets/1d38f2fd13f3a328856c136198e7c997d8fd174b78df9e1420be4e57b273a863/favicon.ico" rel="icon"/>
+<title>Article preview · CP-Algorithms</title>
+<link href="/preview/assets/1d38f2fd13f3a328856c136198e7c997d8fd174b78df9e1420be4e57b273a863/editor/editor.css" rel="stylesheet"/>
+<meta content="noindex" name="robots"/><link href="/preview/selector.css" rel="stylesheet"/><script defer="" src="/preview/selector.js"></script></head>
+<body><aside aria-label="Article preview" class="article-preview"><a href="https://github.com/cp-algorithms/cp-algorithms/pull/1789">PR #1789</a><a href="/preview/1789/">Review pages</a><label>Version <select aria-label="Article version" data-article="preview.html" data-index="/preview/index.json" data-pr="1789"><option value="/main/preview.html">Main</option><option selected="" value="/1789/preview.html">PR #1789</option></select></label></aside>
+<header>
+<img alt="" src="/preview/assets/1d38f2fd13f3a328856c136198e7c997d8fd174b78df9e1420be4e57b273a863/apple-touch-icon.png"/>
+<a href="/1789/index.html"><strong>CP-Algorithms</strong></a>
+<div class="spacer"></div>
+<div class="row">
+<svg viewbox="0 0 24 24">
+<rect height="11" rx="2" width="14" x="5" y="10"></rect>
+<path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"></path>
+</svg>
+        Local only
+      </div>
+<button aria-label="Toggle dark theme" id="theme" title="Toggle light and dark">
+<svg viewbox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg>
+<svg viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="4"></circle>
+<path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path>
+</svg>
+</button>
+</header>
+<main>
+<div class="toolbar">
+<h1>Article preview</h1>
+<div aria-label="Workspace layout" class="modes" role="group">
+<button aria-label="Editor" data-mode="source" title="Editor">
+<svg viewbox="0 0 24 24"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16"></path></svg>
+<span>Editor</span>
+</button>
+<button aria-label="Split" data-mode="split" id="split" title="Split">
+<svg viewbox="0 0 24 24">
+<rect height="16" rx="2" width="18" x="3" y="4"></rect>
+<path d="M12 4v16"></path>
+</svg>
+<span>Split</span>
+</button>
+<button aria-label="Reader" data-mode="result" title="Reader">
+<svg viewbox="0 0 24 24">
+<path d="M2 12q10-16 20 0-10 16-20 0Z"></path>
+<circle cx="12" cy="12" r="3"></circle>
+</svg>
+<span>Reader</span>
+</button>
+</div>
+<div class="spacer"></div>
+<button hidden="" id="cancel">Cancel</button>
+<button disabled="" id="render">
+<svg viewbox="0 0 24 24"><path d="M6 4v16l13-8Z" fill="currentColor"></path></svg>
+<span>Preview</span>
+<kbd>Ctrl ↵</kbd>
+</button>
+</div>
+<div id="panes">
+<section id="input">
+<div class="panelhead">
+<svg viewbox="0 0 24 24"><path d="m4 16 12-12a3 3 0 0 1 4 4L8 20l-5 1Z M14 6l4 4"></path></svg>
+<label for="source">Markdown</label>
+<div class="spacer"></div>
+<select aria-label="Choose a draft" disabled="" id="example">
+<option>Example article</option>
+<option>Binary exponentiation</option>
+<option>Breadth-first search</option>
+<option>2-SAT</option>
+<option>Blank draft</option>
+</select>
+</div>
+<div class="editor">
+<div aria-hidden="true" id="numbers"></div>
+<textarea autocapitalize="off" autocomplete="off" autocorrect="off" id="source" placeholder="Write or paste Markdown here" spellcheck="false" wrap="soft">
+# Example article
+
+$$a^2 + b^2 = c^2$$
+
+```cpp
+int gcd (int a, int b) {
+    if (b == 0)
+        return a;
+    else
+        return gcd (b, a % b);
+}
+```</textarea>
+</div>
+<div class="bottom row">
+<span id="position"></span>
+<div class="spacer"></div>
+<span id="count"></span>
+</div>
+</section>
+<section id="output">
+<div class="panelhead">
+<svg viewbox="0 0 24 24"><path d="M12 6Q6 3 2 5v14q4-2 10 1 6-3 10-1V5q-4-2-10 1v14"></path></svg>
+<h2>Preview</h2>
+<div class="spacer"></div>
+<div class="status" id="status" role="status">Ready</div>
+</div>
+<div id="viewport">
+<div id="intro">
+<svg viewbox="0 0 24 24"><path d="M4 3h10l5 5v13H4zM14 3v6h5M8 12h7m-7 4h5"></path></svg>
+<strong>Preview your article</strong>
+<p>Press Preview to check formulas, code blocks and tabs alongside your draft.</p>
+</div>
+</div>
+<div aria-live="polite" class="bottom row" id="message">
+            The first preview downloads the renderer. Your text stays in this tab.
+          </div>
+</section>
+</div>
+<footer>
+<span>Drafts stay in this tab. Copy your work before closing.</span>
+<div class="spacer"></div>
+<a href="/1789/contrib.html">How to Contribute</a>
+<button id="about">About</button>
+</footer>
+</main>
+<dialog>
+<h2>Browser article preview</h2>
+<p>
+        Use Ctrl+Enter or ⌘+Enter to render. Switch between examples without losing edits. On small screens,
+        use Editor to return to your draft.
+      </p>
+<p>
+        Drafts live in memory until you reload or close this tab. The preview keeps links inactive and
+        replaces images with labels. It skips templates and site navigation. Use the PR preview to check the
+        built article.
+      </p>
+<p>
+        Samples are from CP-Algorithms contributors under CC BY-SA 4.0. The renderer uses
+        <a href="https://github.com/pyodide/pyodide/tree/314.0.8">Pyodide</a>,
+        Python-Markdown, PyMdown Extensions, Pygments, DOMPurify and MathJax.
+      </p>
+<form method="dialog"><button>Close</button></form>
+</dialog>
+<script src="/preview/assets/1d38f2fd13f3a328856c136198e7c997d8fd174b78df9e1420be4e57b273a863/editor/app.js" type="module"></script>
+</body>
+</html>
