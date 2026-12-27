@@ -3333,7 +3333,7 @@ Describe the issue of this article in detail.
 </a>
 <!-- Dates of last and first commit -->
 <ul class="metadata page-metadata" data-bi-name="page info" dir="ltr" lang="en-us">
-Last update: September 24, 2023 Created: October 6, 2018 
+Last update: November 21, 2026 Created: October 6, 2018 
 <!-- Tags -->
 <a class="md-tag" href="/main/tags.html#tag:translated">
       Translated
@@ -3400,7 +3400,7 @@ When we repeat the procedure, we will start with the number that had originally 
 If <span class="arithmatex">$k$</span> is a lot smaller than <span class="arithmatex">$n$</span>, then we can delete multiple numbers (<span class="arithmatex">$\lfloor \frac{n}{k} \rfloor$</span>) in one run without looping over.
 Afterwards we have <span class="arithmatex">$n - \lfloor \frac{n}{k} \rfloor$</span> numbers left, and we start with the <span class="arithmatex">$(\lfloor \frac{n}{k} \rfloor \cdot k)$</span>-th number.
 So we have to shift by that many.
-We can notice that <span class="arithmatex">$\lfloor \frac{n}{k} \rfloor \cdot k$</span> is simply <span class="arithmatex">$-n \bmod k$</span>.
+We can notice that <span class="arithmatex">$\lfloor \frac{n}{k} \rfloor \cdot k = n - (n \bmod k)$</span>.
 And because we removed every <span class="arithmatex">$k$</span>-th number, we have to add the number of numbers that we removed before the result index.
 Which we can compute by dividing the result index by <span class="arithmatex">$k - 1$</span>.</p>
 <p>Also, we need to handle the case when <span class="arithmatex">$n$</span> becomes less than <span class="arithmatex">$k$</span>. In this case, the above optimization would cause an infinite loop.</p>
@@ -3442,7 +3442,7 @@ $$x = - \frac{\ln n}{\ln \left(1 - \frac{1}{k} \right)},$$</div>
 <p>Despite the simple form of the problem and a large number of articles on this and related problems, a simple analytical representation of the solution of Josephus' problem has not yet been found. For small <span class="arithmatex">$k$</span>, some formulas are derived, but apparently they are all difficult to apply in practice (for example, see Halbeisen, Hungerbuhler "The Josephus Problem" and Odlyzko, Wilf "Functional iteration and the Josephus problem").</p>
 <ul class="metadata page-metadata" data-bi-name="page info" dir="ltr" lang="en-us">
 <span class="contributors-text">Contributors:</span>
-<ul class="contributors" data-bi-name="contributors"><li><a data-bi-name="contributorprofile" href="https://github.com/singamandeep" target="_blank" title="singamandeep">singamandeep</a> (63.76%)</li><li><a data-bi-name="contributorprofile" href="https://github.com/jakobkogler" target="_blank" title="jakobkogler">jakobkogler</a> (16.78%)</li><li><a data-bi-name="contributorprofile" href="https://github.com/AbhijeetKrishnan" target="_blank" title="AbhijeetKrishnan">AbhijeetKrishnan</a> (12.75%)</li><li><a data-bi-name="contributorprofile" href="#" target="_blank" title="Oleksandr Kulkov">Oleksandr Kulkov</a> (4.7%)</li><li><a data-bi-name="contributorprofile" href="https://github.com/algmyr" target="_blank" title="algmyr">algmyr</a> (1.34%)</li><li><a data-bi-name="contributorprofile" href="https://github.com/diksown" target="_blank" title="diksown">diksown</a> (0.67%)</li></ul>
+<ul class="contributors" data-bi-name="contributors"><li><a data-bi-name="contributorprofile" href="https://github.com/singamandeep" target="_blank" title="singamandeep">singamandeep</a> (63.76%)</li><li><a data-bi-name="contributorprofile" href="https://github.com/jakobkogler" target="_blank" title="jakobkogler">jakobkogler</a> (16.11%)</li><li><a data-bi-name="contributorprofile" href="https://github.com/AbhijeetKrishnan" target="_blank" title="AbhijeetKrishnan">AbhijeetKrishnan</a> (12.75%)</li><li><a data-bi-name="contributorprofile" href="#" target="_blank" title="Oleksandr Kulkov">Oleksandr Kulkov</a> (4.7%)</li><li><a data-bi-name="contributorprofile" href="https://github.com/algmyr" target="_blank" title="algmyr">algmyr</a> (1.34%)</li><li><a data-bi-name="contributorprofile" href="https://github.com/Goldloli" target="_blank" title="Goldloli">Goldloli</a> (0.67%)</li><li><a data-bi-name="contributorprofile" href="https://github.com/diksown" target="_blank" title="diksown">diksown</a> (0.67%)</li></ul>
 </ul>
 </article>
 </div>

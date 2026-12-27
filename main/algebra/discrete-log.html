@@ -3355,7 +3355,7 @@ Describe the issue of this article in detail.
 </a>
 <!-- Dates of last and first commit -->
 <ul class="metadata page-metadata" data-bi-name="page info" dir="ltr" lang="en-us">
-Last update: August 19, 2025 Created: October 26, 2014 
+Last update: November 18, 2026 Created: October 26, 2014 
 <!-- Tags -->
 <a class="md-tag" href="/main/tags.html#tag:translated">
       Translated
@@ -3478,8 +3478,8 @@ It is possible to get all answers and take the minimum, or reduce the first foun
 <p>The complexity is <span class="arithmatex">$O(\sqrt{m})$</span> using <code>unordered_map</code>.</p>
 <h2 id="when-a-and-m-are-not-coprime">When <span class="arithmatex">$a$</span> and <span class="arithmatex">$m$</span> are not coprime<a class="headerlink" href="#when-a-and-m-are-not-coprime" title="Permanent link">¶</a></h2>
 <p>Let <span class="arithmatex">$g = \gcd(a, m)$</span>, and <span class="arithmatex">$g &gt; 1$</span>. Clearly <span class="arithmatex">$a^x \bmod m$</span> for every <span class="arithmatex">$x \ge 1$</span> will be divisible by <span class="arithmatex">$g$</span>.</p>
-<p>If <span class="arithmatex">$g \nmid b$</span>, there is no solution for <span class="arithmatex">$x$</span>.</p>
-<p>If <span class="arithmatex">$g \mid b$</span>, let <span class="arithmatex">$a = g \alpha, b = g \beta, m = g \nu$</span>.</p>
+<p>First check <span class="arithmatex">$x = 0$</span> separately: it is a solution exactly when <span class="arithmatex">$b \equiv 1 \pmod m$</span>. For <span class="arithmatex">$x \ge 1$</span>, if <span class="arithmatex">$g \nmid b$</span>, there is no solution.</p>
+<p>Otherwise, with <span class="arithmatex">$x \ge 1$</span> and <span class="arithmatex">$g \mid b$</span>, let <span class="arithmatex">$a = g \alpha, b = g \beta, m = g \nu$</span>.</p>
 <div class="arithmatex">$$
 \begin{aligned}
 a^x &amp; \equiv b \mod m \\\
@@ -3538,7 +3538,7 @@ $$</div>
 </ul>
 <ul class="metadata page-metadata" data-bi-name="page info" dir="ltr" lang="en-us">
 <span class="contributors-text">Contributors:</span>
-<ul class="contributors" data-bi-name="contributors"><li><a data-bi-name="contributorprofile" href="#" target="_blank" title="thanhtnguyen">thanhtnguyen</a> (35.24%)</li><li><a data-bi-name="contributorprofile" href="https://github.com/meooow25" target="_blank" title="meooow25">meooow25</a> (34.36%)</li><li><a data-bi-name="contributorprofile" href="https://github.com/wikku" target="_blank" title="wikku">wikku</a> (15.86%)</li><li><a data-bi-name="contributorprofile" href="https://github.com/akashbhalotia" target="_blank" title="akashbhalotia">akashbhalotia</a> (4.41%)</li><li><a data-bi-name="contributorprofile" href="#" target="_blank" title="Oleksandr Kulkov">Oleksandr Kulkov</a> (2.64%)</li><li><a data-bi-name="contributorprofile" href="https://github.com/jakobkogler" target="_blank" title="jakobkogler">jakobkogler</a> (2.2%)</li><li><a data-bi-name="contributorprofile" href="https://github.com/roll-no-1" target="_blank" title="roll-no-1">roll-no-1</a> (2.2%)</li><li><a data-bi-name="contributorprofile" href="https://github.com/likecs" target="_blank" title="likecs">likecs</a> (1.32%)</li><li><a data-bi-name="contributorprofile" href="https://github.com/hieplpvip" target="_blank" title="hieplpvip">hieplpvip</a> (0.88%)</li><li><a data-bi-name="contributorprofile" href="https://github.com/adamant-pwn" target="_blank" title="adamant-pwn">adamant-pwn</a> (0.44%)</li><li><a data-bi-name="contributorprofile" href="https://github.com/tcNickolas" target="_blank" title="tcNickolas">tcNickolas</a> (0.44%)</li></ul>
+<ul class="contributors" data-bi-name="contributors"><li><a data-bi-name="contributorprofile" href="#" target="_blank" title="thanhtnguyen">thanhtnguyen</a> (35.24%)</li><li><a data-bi-name="contributorprofile" href="https://github.com/meooow25" target="_blank" title="meooow25">meooow25</a> (33.48%)</li><li><a data-bi-name="contributorprofile" href="https://github.com/wikku" target="_blank" title="wikku">wikku</a> (15.86%)</li><li><a data-bi-name="contributorprofile" href="https://github.com/akashbhalotia" target="_blank" title="akashbhalotia">akashbhalotia</a> (4.41%)</li><li><a data-bi-name="contributorprofile" href="#" target="_blank" title="Oleksandr Kulkov">Oleksandr Kulkov</a> (2.64%)</li><li><a data-bi-name="contributorprofile" href="https://github.com/jakobkogler" target="_blank" title="jakobkogler">jakobkogler</a> (2.2%)</li><li><a data-bi-name="contributorprofile" href="https://github.com/roll-no-1" target="_blank" title="roll-no-1">roll-no-1</a> (2.2%)</li><li><a data-bi-name="contributorprofile" href="https://github.com/likecs" target="_blank" title="likecs">likecs</a> (1.32%)</li><li><a data-bi-name="contributorprofile" href="https://github.com/ntanthedev" target="_blank" title="ntanthedev">ntanthedev</a> (0.88%)</li><li><a data-bi-name="contributorprofile" href="https://github.com/hieplpvip" target="_blank" title="hieplpvip">hieplpvip</a> (0.88%)</li><li><a data-bi-name="contributorprofile" href="https://github.com/adamant-pwn" target="_blank" title="adamant-pwn">adamant-pwn</a> (0.44%)</li><li><a data-bi-name="contributorprofile" href="https://github.com/tcNickolas" target="_blank" title="tcNickolas">tcNickolas</a> (0.44%)</li></ul>
 </ul>
 </article>
 </div>
