@@ -1031,6 +1031,12 @@
       "index.html": "/1785/index.html"
     }
   },
+  "1795": {
+    "assets": "74ed2f1e3adb7a6e58dec8431faea4fd887aa6cb189d3353011ff4476389c7fe",
+    "pages": {
+      "data_structures/deleting_in_log_n.html": "/1795/data_structures/deleting_in_log_n.html"
+    }
+  },
   "1796": {
     "assets": "74ed2f1e3adb7a6e58dec8431faea4fd887aa6cb189d3353011ff4476389c7fe",
     "pages": {
