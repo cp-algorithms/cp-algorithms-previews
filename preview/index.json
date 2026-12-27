@@ -1031,6 +1031,12 @@
       "index.html": "/1785/index.html"
     }
   },
+  "1796": {
+    "assets": "74ed2f1e3adb7a6e58dec8431faea4fd887aa6cb189d3353011ff4476389c7fe",
+    "pages": {
+      "geometry/convex-hull.html": "/1796/geometry/convex-hull.html"
+    }
+  },
   "main": {
     "assets": "265b82c63ebc5518ea7a3e2c5f9e5ab2e8a301ccdd15b6dbd2c8a6c0321df9ba",
     "pages": {
